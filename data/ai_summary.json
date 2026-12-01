@@ -1,0 +1,8 @@
+{
+  "generated_at": "2026-12-01 21:18:08",
+  "window_days": 5,
+  "count": 30,
+  "model": "k3",
+  "web_search": true,
+  "content": "本时间窗口内风险最高的当属已列入 CISA KEV 且已有公开 PoC 与在野利用证据的一批漏洞。首先是 CVE-2026-61500（Rejetto HTTP File Server），该漏洞源于 Math.random() 生成的可预测会话签名密钥，未认证攻击者可伪造管理员会话并进而实现远程代码执行，CVSS 9.3，互联网上已观察到大规模扫描和利用尝试，公开 PoC 及 Docker 复现环境见 https://github.com/aramosf/CVE-2026-61500 ，任何暴露 HFS 3.0.0–3.2.0 实例的组织应立即升级至 3.2.1 并排查入侵痕迹。其次是 GeoServer 组合漏洞 CVE-2026-129243（服务级鉴权绕过）与 CVE-2026-120705（WFS XML 注入致任意文件读取/SSRF），二者均可未认证触发，且可与其他 CVE 链式组合实现完全未认证 RCE，watchTowr 与多家厂商已确认在野利用，目前未检索到 github/exploit-db/sploitus 上独立 PoC 页面，建议立即升级至 2.28.6/2.27.7/3.0.2 并对 /geoserver 入口加访问控制。第三是 Drupal Core CVE-2026-136716（SA-CORE-2026-019），为前序 Fail2Install 修复不彻底遗留的安装器访问绕过，攻击者可通过 install.php 重装站点实现接管，Drupal 官方定级 Highly critical，公网暴露实例超过 3.1 万个且已在野利用，目前未检索到有效公开 PoC，需升级至 11.4.14/11.3.23/10.6.23 并务必运行 update.php，同时在 WAF 层屏蔽 /install.php。另需关注 TYPO3 的 CVE-2026-125160（信息泄露，在野利用）与 CVE-2026-138244（GenerateFileResource/GenerateUploadFile 文件名未校验致 RCE），同属一个 CMS 攻击面，建议合并处置，暂未检索到公开 EXP。其余高危中，GiveWP 盲注 CVE-2026-141091、Umami SQL 注入 CVE-2026-138445、Tinyauth 认证绕过 CVE-2026-137182、oauth-proxy 认证绕过 CVE-2026-140330 利用门槛低，建议按资产暴露面排序修补；TOTOLINK X6000R 两个命令注入（CVE-2026-140263、CVE-2026-138670）影响家用路由但多为局域网场景，可升级固件处置。国内产品方面，本清单未出现明确的中国厂商产品漏洞，D-Link、TOTOLINK 为台湾地区品牌且在国内有一定保有量，相关用户应关注固件更新。"
+}
